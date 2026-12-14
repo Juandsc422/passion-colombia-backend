@@ -13,6 +13,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Pattern;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -30,10 +31,18 @@ public class Usuario {
 
     @NotBlank(message = "El nombre es obligatorio.")
     @Size(max = 100, message = "El nombre admite máximo 100 caracteres.")
+    @Pattern(
+    regexp = "^[a-zA-Z áéíóúÁÉÍÓÚñÑ'-]+$",
+    message = "El nombre solo puede contener letras y espacios."
+)
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
     @NotBlank(message = "El apellido es obligatorio.")
     @Size(max = 100, message = "El apellido admite máximo 100 caracteres.")
+    @Pattern(
+    regexp = "^[a-zA-Z áéíóúÁÉÍÓÚñÑ'-]+$",
+    message = "El apellido solo puede contener letras y espacios."
+)
    @Column(name = "apellido", nullable = false, length = 100)
     private String apellido;
     @NotBlank(message = "El correo electrónico es obligatorio.")
